@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.pinky.dukan'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.pinky.dukan'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+}
