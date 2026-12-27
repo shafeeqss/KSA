@@ -1,14 +1,29 @@
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{font-family:sans-serif;padding:20px}input,button{width:100%;padding:14px;margin:6px 0;font-size:16px}</style></head>
-<body><h2>KSA - Pinky Dukan</h2>
-<form method="get" action="">
- <input name="text" class="form-control" type="hidden" value="DARKxLOOT"placeholder="Message" required><br>
- <input name="numb" autocomplete="off" class="form-control" type="number" placeholder="Number" required><br>
- <input name="access"  class="form-control" type="text" value="KSA"placeholder="Access KEY" required><br>
- <input type="submit" name="SUBMIT" class="btn btn-success value="SEND"></form>';
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:sans-serif;padding:20px}
+input,button{width:100%;padding:15px;font-size:18px;margin:8px 0;box-sizing:border-box}
+button{background:#0a7d2c;color:#fff;border:0;border-radius:8px}
+#jawab{white-space:pre-wrap;word-break:break-all;margin-top:15px}
+</style>
+</head>
+<body>
+<h2>KSA - Pinky Dukan</h2>
+<input id="num" type="tel" placeholder="Mobile Number">
+<button onclick="bhejo()">OTP Bhejo</button>
+<div id="jawab"></div>
 <script>
-function save(){
-  let n=document.getElementById('name').value;
-  document.getElementById('numb').innerText='Save ho gaya: '+n;
+function bhejo(){
+  var n=document.getElementById('num').value.trim();
+  if(n.length<10){alert('Sahi number daalo');return;}
+  document.getElementById('jawab').innerText='Bhej raha hai...';
+  Android.sendOtp(1,n);
 }
-</script></body></html>
+function onResult(j){
+  document.getElementById('jawab').innerText=j;
+}
+</script>
+</body>
+</html>
